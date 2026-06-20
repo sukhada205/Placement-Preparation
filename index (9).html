@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Placement Prep Tracker</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon"><i class="ti ti-code"></i></div>
+      <div>
+        <div class="logo-text">PlacementPrep</div>
+        <div class="logo-sub">Tracker v1.0</div>
+      </div>
+    </div>
+
+    <span class="sidebar-section">Overview</span>
+    <button class="nav-item active" onclick="navigate('dashboard')">
+      <i class="ti ti-layout-dashboard"></i> Dashboard
+    </button>
+    <button class="nav-item" onclick="navigate('goals')">
+      <i class="ti ti-target"></i> Daily Goals
+    </button>
+
+    <span class="sidebar-section">Practice</span>
+    <button class="nav-item" onclick="navigate('dsa')">
+      <i class="ti ti-binary-tree"></i> DSA Topics
+    </button>
+    <button class="nav-item" onclick="navigate('questions')">
+      <i class="ti ti-list-check"></i> Questions
+    </button>
+
+    <span class="sidebar-section">Placements</span>
+    <button class="nav-item" onclick="navigate('companies')">
+      <i class="ti ti-building"></i> Companies
+    </button>
+    <button class="nav-item" onclick="navigate('notes')">
+      <i class="ti ti-notes"></i> Notes
+    </button>
+  </aside>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <div class="main">
+
+    <!-- Top Bar -->
+    <div class="topbar">
+      <div>
+        <div class="page-title" id="page-title">Dashboard</div>
+        <div class="page-sub" id="page-sub">Your placement preparation at a glance</div>
+      </div>
+      <div class="topbar-right">
+        <div class="date-badge" id="today-date"></div>
+        <div class="streak-badge" id="streak-label">🔥 0 day streak</div>
+      </div>
+    </div>
+
+    <!-- Pages Container -->
+    <div class="content">
+
+      <!-- ===== DASHBOARD PAGE ===== -->
+      <div class="page active" id="page-dashboard">
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-label"><i class="ti ti-check teal"></i> Solved</div>
+            <div class="stat-value teal" id="dash-solved">0</div>
+            <div class="stat-sub">questions total</div>
+            <div class="prog-bar"><div class="prog-fill fill-teal" id="dash-solved-bar" style="width:0%"></div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label"><i class="ti ti-target amber"></i> Goals</div>
+            <div class="stat-value amber" id="dash-goals">0/0</div>
+            <div class="stat-sub">completed today</div>
+            <div class="prog-bar"><div class="prog-fill fill-amber" id="dash-goals-bar" style="width:0%"></div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label"><i class="ti ti-binary-tree blue"></i> Topics</div>
+            <div class="stat-value blue" id="dash-topics">0/12</div>
+            <div class="stat-sub">DSA topics covered</div>
+            <div class="prog-bar"><div class="prog-fill fill-blue" id="dash-topics-bar" style="width:0%"></div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label"><i class="ti ti-building coral"></i> Applied</div>
+            <div class="stat-value coral" id="dash-applied">0</div>
+            <div class="stat-sub">companies tracked</div>
+            <div class="prog-bar"><div class="prog-fill fill-coral" id="dash-applied-bar" style="width:0%"></div></div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><i class="ti ti-chart-bar teal"></i> Weekly Activity</div>
+            </div>
+            <div class="bar-chart" id="weekly-chart"></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><i class="ti ti-flame amber"></i> Activity Heatmap</div>
+            </div>
+            <div class="heatmap-grid" id="heatmap"></div>
+            <div class="heatmap-legend">
+              Less
+              <div class="hm-cell"></div>
+              <div class="hm-cell hm-1"></div>
+              <div class="hm-cell hm-2"></div>
+              <div class="hm-cell hm-3"></div>
+              <div class="hm-cell hm-4"></div>
+              More
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><i class="ti ti-list-check teal"></i> Recent Questions</div>
+            <button class="btn-small" onclick="navigate('questions')">View all</button>
+          </div>
+          <div id="recent-q-table">
+            <div class="empty-state"><i class="ti ti-code-off"></i>No questions yet. Add some!</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== DAILY GOALS PAGE ===== -->
+      <div class="page" id="page-goals">
+        <div class="two-col">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><i class="ti ti-calendar teal"></i> Today's Goals</div>
+              <span class="muted-label" id="goals-count-label">0/0 done</span>
+            </div>
+            <div class="goal-list" id="goal-list">
+              <div class="empty-state"><i class="ti ti-checkbox"></i>Add a goal below</div>
+            </div>
+            <div class="add-goal">
+              <input type="text" id="new-goal-input" placeholder="e.g. Solve 3 DP problems..." maxlength="80" />
+              <select id="new-goal-cat">
+                <option>DSA</option><option>CP</option><option>Project</option>
+                <option>Resume</option><option>Mock</option><option>Other</option>
+              </select>
+              <button class="btn-primary" onclick="addGoal()">Add</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><i class="ti ti-chart-pie amber"></i> Goal Stats</div>
+            </div>
+            <div id="goal-stats-display"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== DSA TOPICS PAGE ===== -->
+      <div class="page" id="page-dsa">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><i class="ti ti-binary-tree teal"></i> DSA Topic Progress</div>
+            <span class="muted-label" id="dsa-progress-label">0/12 mastered</span>
+          </div>
+          <div class="topic-grid" id="topic-grid"></div>
+        </div>
+      </div>
+
+      <!-- ===== QUESTIONS PAGE ===== -->
+      <div class="page" id="page-questions">
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-header">
+            <div class="card-title"><i class="ti ti-plus teal"></i> Add Question</div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label>Problem Name</label>
+              <input type="text" id="q-name" placeholder="e.g. Two Sum" />
+            </div>
+            <div class="form-field">
+              <label>Platform</label>
+              <select id="q-platform">
+                <option>LeetCode</option><option>GeeksforGeeks</option>
+                <option>CodeChef</option><option>HackerRank</option>
+                <option>Codeforces</option><option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label>Topic</label>
+              <select id="q-topic">
+                <option>Array</option><option>String</option><option>Linked List</option>
+                <option>Tree</option><option>Graph</option><option>DP</option>
+                <option>Stack/Queue</option><option>Heap</option><option>Backtracking</option>
+                <option>Greedy</option><option>Binary Search</option><option>Sorting</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Difficulty</label>
+              <select id="q-diff">
+                <option>Easy</option><option>Medium</option><option>Hard</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label>Problem URL (optional)</label>
+              <input type="text" id="q-url" placeholder="https://leetcode.com/problems/..." />
+            </div>
+            <div class="form-field form-submit">
+              <button class="btn-primary" onclick="addQuestion()">Add Question</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><i class="ti ti-list-check teal"></i> All Questions</div>
+            <div class="filter-row">
+              <select id="filter-diff" onchange="renderQTable()">
+                <option value="">All Difficulty</option>
+                <option>Easy</option><option>Medium</option><option>Hard</option>
+              </select>
+              <select id="filter-topic" onchange="renderQTable()">
+                <option value="">All Topics</option>
+                <option>Array</option><option>String</option><option>Linked List</option>
+                <option>Tree</option><option>Graph</option><option>DP</option>
+                <option>Stack/Queue</option><option>Heap</option><option>Backtracking</option>
+                <option>Greedy</option><option>Binary Search</option><option>Sorting</option>
+              </select>
+            </div>
+          </div>
+          <div id="q-table-wrap">
+            <div class="empty-state"><i class="ti ti-code-off"></i>No questions added yet</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== COMPANIES PAGE ===== -->
+      <div class="page" id="page-companies">
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-header">
+            <div class="card-title"><i class="ti ti-plus teal"></i> Add Company</div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label>Company Name</label>
+              <input type="text" id="c-name" placeholder="e.g. Google" />
+            </div>
+            <div class="form-field">
+              <label>Role</label>
+              <input type="text" id="c-role" placeholder="e.g. SDE Intern" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label>Status</label>
+              <select id="c-status">
+                <option>Applied</option><option>OA Pending</option>
+                <option>Interview</option><option>Rejected</option><option>Offer</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Date Applied</label>
+              <input type="date" id="c-date" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label>Notes</label>
+              <input type="text" id="c-notes" placeholder="Any notes..." />
+            </div>
+            <div class="form-field form-submit">
+              <button class="btn-primary" onclick="addCompany()">Track Company</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><i class="ti ti-building teal"></i> Company Applications</div>
+          </div>
+          <div id="company-table-wrap">
+            <div class="empty-state"><i class="ti ti-building-off"></i>No companies tracked yet</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== NOTES PAGE ===== -->
+      <div class="page" id="page-notes">
+        <div class="two-col">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><i class="ti ti-notes teal"></i> Quick Notes</div>
+            </div>
+            <textarea class="notes-area" id="notes-content"
+              placeholder="Write revision notes, formulas, important concepts..."
+              oninput="saveNotes()"></textarea>
+            <div class="autosave-label">Auto-saved to local storage</div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><i class="ti ti-bookmark teal"></i> Important Links</div>
+            </div>
+            <div class="links-list">
+              <a href="https://leetcode.com" target="_blank" rel="noopener">
+                <i class="ti ti-external-link"></i> LeetCode
+              </a>
+              <a href="https://geeksforgeeks.org" target="_blank" rel="noopener">
+                <i class="ti ti-external-link"></i> GeeksforGeeks
+              </a>
+              <a href="https://codeforces.com" target="_blank" rel="noopener">
+                <i class="ti ti-external-link"></i> Codeforces
+              </a>
+              <a href="https://codechef.com" target="_blank" rel="noopener">
+                <i class="ti ti-external-link"></i> CodeChef
+              </a>
+              <a href="https://neetcode.io" target="_blank" rel="noopener">
+                <i class="ti ti-external-link"></i> NeetCode Roadmap
+              </a>
+              <a href="https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course-sheet-2/"
+                 target="_blank" rel="noopener">
+                <i class="ti ti-external-link"></i> Striver's A2Z Sheet
+              </a>
+              <a href="https://interviewbit.com" target="_blank" rel="noopener">
+                <i class="ti ti-external-link"></i> InterviewBit
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<script src="app.js"></script>
+</body>
+</html>
